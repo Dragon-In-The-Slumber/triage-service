@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: .
+      args:
+        BUILD_VERSION: dev
+    ports:
+      - "8000:8000"
+
+  # Not used by the API until Phase 1; runs now so local dev matches the target stack.
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: triage
+      POSTGRES_PASSWORD: triage
+      POSTGRES_DB: triage
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
